@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>My Task Manager</h1>
+            <p>Organize your tasks and boost your productivity.</p>
+        </header>
+
+
+        <!-- Task Statistics -->
+        <section class="task-stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <span id="total-tasks">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <span id="completed-tasks">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue Tasks</h3>
+                <span id="overdue-tasks">0</span>
+            </div>
+
+        </section>
+
+
+        <!-- Add New Task -->
+        <section class="task-form-section">
+
+            <h2>Add New Task</h2>
+
+            <form id="task-form">
+
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="title">Task Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter task title"
+                        required
+                    >
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter task description"
+                    ></textarea>
+                </div>
+
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Work">Work</option>
+
+                        <option value="Personal">Personal</option>
+
+                        <option value="Study">Study</option>
+
+                        <option value="Shopping">Shopping</option>
+
+                        <option value="Health">Health</option>
+
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Priority -->
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+
+                    <select id="priority" name="priority" required>
+
+                        <option value="low">Low</option>
+
+                        <option value="medium" selected>Medium</option>
+
+                        <option value="high">High</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Due Date -->
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+
+                    <input
+                        type="date"
+                        id="dueDate"
+                        name="dueDate"
+                    >
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Task Management -->
+        <section class="task-controls">
+
+            <h2>My Tasks</h2>
+
+
+            <!-- Search -->
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search tasks..."
+                >
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                >
+                    All Tasks
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="active"
+                >
+                    Active
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="completed"
+                >
+                    Completed
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="overdue"
+                >
+                    Overdue
+                </button>
+
+            </div>
+
+
+            <!-- Sorting -->
+            <div class="sort-box">
+
+                <label for="sort-select">Sort By:</label>
+
+                <select id="sort-select">
+
+                    <option value="dueDate">Due Date</option>
+
+                    <option value="priority">Priority</option>
+
+                    <option value="created">Recently Created</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Task List -->
+        <section
+            id="task-list"
+            class="task-list"
+        >
+
+            <div class="empty-state">
+
+                <h3>No tasks found</h3>
+
+                <p>Add a new task to get started!</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>My Task Manager | Stay Organized, Stay Productive</p>
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

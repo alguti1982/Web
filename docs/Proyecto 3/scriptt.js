@@ -1,0 +1,3 @@
+export const WEATHER_API_KEY = "250599c7245c427a8d1164243262112"; 
+
+
