@@ -1,0 +1,240 @@
+/* Prevent padding and borders from causing horizontal scrollbars */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-image: url(https://wpengine.com/wp-content/uploads/2025/05/Man-typing-on-laptop-keyboard-with-obscure-code-overlay-2-1.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect on PC */
+}
+
+.h1 {
+  font-weight: bold;
+  color: rgb(248, 249, 250);
+  text-shadow: 4px 4px #2f345e;
+  width: 100%;
+  min-height: 140px;
+  background-color: rgba(38, 52, 61, 0.3);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.h2 {
+  font-weight: bold;
+  color: rgb(248, 250, 252);
+  text-shadow: 4px 4px #2f345e;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.h3 {
+  font-size: 25px;
+  font-weight: bold;
+  color: rgb(241, 243, 245);
+  text-shadow: 4px 4px #2f345e;
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* Buttons (PC Default) */
+.button,
+.dropbtn {
+  background-image: linear-gradient(to right, #314755 0%, #26a0da 51%, #314755 100%);
+  font-family: sans-serif;
+  font-weight: bold;
+  margin: 10px;
+  padding: 15px 45px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;
+  box-shadow: 0 0 20px #eee;
+  border-radius: 10px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover,
+.dropbtn:hover {
+  background-position: right center;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #1c3b5e;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.dropdown-content a {
+  color: #f3f4f5;
+  font-weight: bold;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #2f4369;
+  border-radius: 6px;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: block;
+}
+
+/* Images: Large on PC, scales smoothly on smaller screens */
+.image,
+.image2 {
+  flex: 2; /* Gives the image 2x the space of the text on PC */
+  width: 65%;
+  max-width: 1100px;
+  aspect-ratio: 1000 / 600;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Content Sections: Side-by-side on PC */
+.webdeve,
+.papp {
+  font-size: 20px;
+  color: #eee;
+  text-shadow: 4px 4px #2f345e;
+  font-weight: bold;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 20px;
+}
+
+/* Constrains the text block so it doesn't squeeze the image */
+.webdeve > :not(img),
+.papp > :not(img) {
+  flex: 1;
+}
+
+/* Footer: Full-width bar on PC */
+.piedepagina {
+  font-weight: bold;
+  background-color: rgb(2, 17, 37);
+  width: 100%;
+  min-height: 150px;
+  font-size: 20px;
+  color: rgb(241, 243, 245);
+  text-shadow: 4px 4px #2f345e;
+  text-align: left;
+  position: relative;
+  padding: 16px;
+}
+
+.izquierda {
+  padding-bottom: 40px;
+}
+
+.paraderecha {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  margin: 0;
+}
+
+/* =========================================
+   Tablets & Small Laptops (max-width: 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+  .webdeve,
+  .papp {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .image,
+  .image2 {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   Mobile Phones (max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  body {
+    /* Prevents zoomed-in background image bug on iOS/Android */
+    background-attachment: scroll;
+  }
+
+  .h1 {
+    font-size: 24px;
+    min-height: 100px;
+    padding: 12px 15px;
+    text-shadow: 2px 2px #2f345e;
+  }
+
+  .h2 {
+    font-size: 20px;
+    padding: 0 15px;
+    text-shadow: 2px 2px #2f345e;
+  }
+
+  .h3 {
+    font-size: 18px;
+    padding: 0 15px;
+    text-shadow: 2px 2px #2f345e;
+  }
+
+  .webdeve,
+  .papp {
+    font-size: 16px;
+    padding: 15px;
+    gap: 15px;
+    text-shadow: 2px 2px #2f345e;
+  }
+
+  .button,
+  .dropbtn {
+    padding: 12px 24px;
+    font-size: 14px;
+    margin: 8px 4px;
+  }
+
+  .piedepagina {
+    font-size: 16px;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .izquierda {
+    padding-bottom: 0;
+  }
+
+  .paraderecha {
+    position: static;
+  }
+}
